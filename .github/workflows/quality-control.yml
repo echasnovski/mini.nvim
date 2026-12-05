@@ -45,6 +45,8 @@ jobs:
         include:
         - os: windows-latest
           neovim_version: v0.12.7
+        - os: windows-latest
+          neovim_version: nightly
     runs-on: ${{ matrix.os }}
 
     steps:
