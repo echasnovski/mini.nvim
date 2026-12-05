@@ -505,9 +505,9 @@ MiniStarter.sections.recent_files = function(n, current_dir, show_path)
   end
   if not vim.is_callable(show_path) then H.error('`show_path` should be boolean or callable.') end
 
+  local sep = vim.fn.has('nvim-0.13') == 1 and '/' or package.config:sub(1, 1)
   return function()
     local section = string.format('Recent files%s', current_dir and ' (current directory)' or '')
-    local sep = vim.uv.os_uname().sysname == 'Windows_NT' and '\\' or '/'
     local cwd = vim.fn.getcwd() .. sep
 
     local files = {}
