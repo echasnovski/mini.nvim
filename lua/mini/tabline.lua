@@ -186,7 +186,7 @@ H.tabs = {}
 H.unnamed_buffers_seq_ids = {}
 
 -- Separator of file path
-H.path_sep = package.config:sub(1, 1)
+H.path_sep = vim.fn.has('nvim-0.13') == 1 and '/' or package.config:sub(1, 1)
 
 -- String with tabpage prefix
 H.tabpage_section = ''
